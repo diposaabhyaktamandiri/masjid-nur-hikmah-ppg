@@ -1,0 +1,5 @@
+{
+  "saldoAwal": null,
+  "transaksi": [],
+  "catatan": "Masukkan transaksi yang telah diverifikasi bendahara. Saldo dihitung dari saldo awal + pemasukan - pengeluaran."
+}
