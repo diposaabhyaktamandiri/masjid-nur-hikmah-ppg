@@ -92,3 +92,186 @@
 .zikir-check input{width:17px;height:17px;accent-color:#e87500;cursor:pointer}
 .zikir-evening-intro{color:#69747e;font-size:14px;margin:0 0 15px}
 @media(max-width:700px){.zikir-page{padding-top:48px;padding-bottom:58px}.zikir-tabs{width:100%}.zikir-tab{flex:1;padding:12px 8px;font-size:12px}.zikir-card{padding:19px 16px}.zikir-panel-heading{align-items:flex-start;flex-direction:column;gap:10px}.arabic-text{padding:18px 14px}.zikir-card h3{font-size:18px}}
+
+
+/* V2.4 · Public-site polish: immersive hero, responsive navigation, accessibility */
+.site-header{position:sticky;isolation:isolate}
+.brand{flex-shrink:0}
+.main-nav{flex-wrap:nowrap}
+.home-hero{position:relative;isolation:isolate;min-height:clamp(510px,60vw,690px);display:grid;place-items:center;padding:76px 0 84px;background:#10192b;overflow:hidden}
+.hero-background{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#10192b}
+.hero-background::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,16,29,.82),rgba(13,22,39,.68) 50%,rgba(9,16,29,.78)),linear-gradient(0deg,rgba(9,16,29,.55),transparent 45%,rgba(9,16,29,.3));z-index:1}
+.hero-background img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:0;transition:opacity 1.15s ease}
+.hero-background img.is-active{opacity:1}
+.home-hero-inner{position:relative;z-index:2;width:min(1120px,calc(100% - 48px));text-align:center;padding:18px 0}
+.home-hero h1{max-width:1000px;margin:20px auto 12px;text-wrap:balance;text-shadow:0 3px 24px rgba(0,0,0,.24)}
+.home-hero h1 em{color:#ff9a37}
+.home-hero p{font-size:clamp(15px,1.45vw,18px);line-height:1.8;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.hero-kicker{border-color:#ff9a3780;background:rgba(14,24,41,.46);color:#ffd0a0;backdrop-filter:blur(8px)}
+.home-actions{margin:30px 0 0}
+.home-actions .button{min-height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 21px;box-shadow:0 8px 28px rgba(0,0,0,.15)}
+.hero-secondary{background:rgba(20,34,54,.72)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(8px)}
+.hero-background .slide-arrow{top:auto;bottom:22px;transform:none;width:38px;height:38px;background:rgba(9,16,29,.56);border-color:#ffffff55}
+.hero-background .slide-arrow.prev{left:24px}
+.hero-background .slide-arrow.next{right:24px}
+.hero-background .slide-dots{bottom:35px;z-index:3}
+.hero-background .slide-dots button{background:#ffffff9c}
+.hero-background .slide-dots button[aria-current=true]{background:#ff7900}
+.nav-link:focus-visible,.button:focus-visible,.menu-toggle:focus-visible,.slide-arrow:focus-visible,.slide-dots button:focus-visible{outline:3px solid #ffb66d;outline-offset:4px}
+.menu-toggle{cursor:pointer;border-radius:8px}
+.menu-toggle:hover{background:#fff4e8}
+@media(max-width:1120px){
+ .site-header{gap:14px;padding-inline:22px}
+ .brand{min-width:190px}
+ .main-nav{gap:12px}
+ .nav-link{font-size:10.5px}
+}
+@media(max-width:980px){
+ .site-header{position:sticky}
+ .menu-toggle{display:block;margin-left:auto}
+ .main-nav{display:none;position:absolute;left:0;right:0;top:100%;padding:14px 22px 20px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 35px rgba(16,25,43,.12);align-items:stretch;flex-direction:column;gap:3px;max-height:calc(100vh - 90px);overflow-y:auto}
+ .main-nav.open{display:flex}
+ .nav-link{font-size:13px;padding:11px 5px}
+ .nav-cta{text-align:center;margin-top:5px}
+}
+@media(max-width:640px){
+ .home-hero{min-height:530px;padding:55px 0 64px}
+ .home-hero-inner{width:calc(100% - 34px)}
+ .home-hero h1{font-size:clamp(34px,9vw,46px);line-height:1.12}
+ .home-hero p{font-size:14px;line-height:1.75}
+ .home-actions{gap:10px;margin-top:24px}
+ .home-actions .button{width:100%;max-width:290px}
+ .hero-background img{object-position:58% center}
+ .hero-background::after{background:linear-gradient(0deg,rgba(9,16,29,.78),rgba(13,22,39,.65) 60%,rgba(9,16,29,.5))}
+ .hero-background .slide-arrow{bottom:16px;width:32px;height:32px}
+ .hero-background .slide-arrow.prev{left:14px}
+ .hero-background .slide-arrow.next{right:14px}
+ .hero-background .slide-dots{bottom:27px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-background img{transition:none}
+ .nav-link:after{transition:none}
+}
+
+
+/* V2.4.1 · Pertegas kontrol panah slideshow */
+.slide-arrow,
+.hero-background .slide-arrow,
+.activity-photo .slide-arrow{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  padding:0;
+  border:2px solid #ff7900;
+  border-radius:50%;
+  background:#fff;
+  color:#e76500;
+  font-family:Arial,sans-serif;
+  font-size:32px;
+  font-weight:900;
+  line-height:1;
+  text-shadow:none;
+  box-shadow:0 4px 16px rgba(8,18,32,.32),0 0 0 3px rgba(255,255,255,.82);
+  opacity:1;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.slide-arrow:hover,
+.hero-background .slide-arrow:hover,
+.activity-photo .slide-arrow:hover{
+  background:#ff7900;
+  color:#fff;
+  border-color:#fff;
+  box-shadow:0 5px 20px rgba(8,18,32,.4),0 0 0 3px #ff7900;
+  transform:translateY(-50%) scale(1.06);
+}
+.hero-background .slide-arrow:hover{transform:scale(1.06)}
+.slide-arrow:focus-visible{
+  outline:3px solid #14243a;
+  outline-offset:4px;
+}
+@media(max-width:640px){
+  .slide-arrow,.hero-background .slide-arrow,.activity-photo .slide-arrow{
+    width:42px;height:42px;font-size:28px;
+  }
+}
+
+
+/* V2.4.2 · Panah slideshow compact seperti referensi */
+.slide-arrow,
+.hero-background .slide-arrow,
+.activity-photo .slide-arrow {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  color: #17243a;
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1;
+  text-shadow: none;
+  box-shadow: 0 2px 9px rgba(0,0,0,.16);
+  opacity: 1;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.slide-arrow:hover,
+.hero-background .slide-arrow:hover,
+.activity-photo .slide-arrow:hover {
+  background: #fff;
+  color: #e76500;
+  border-color: #fff;
+  box-shadow: 0 3px 12px rgba(0,0,0,.22);
+  transform: translateY(-50%);
+}
+.hero-background .slide-arrow:hover {
+  transform: none;
+}
+.slide-arrow:focus-visible {
+  outline: 2px solid #ff7900;
+  outline-offset: 3px;
+}
+@media(max-width:640px) {
+  .slide-arrow,
+  .hero-background .slide-arrow,
+  .activity-photo .slide-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 21px;
+  }
+}
+
+
+/* V2.4.3 · Samakan panah slideshow profil dengan referensi */
+.profile-slideshow .slide-arrow {
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  color: #263447;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 2px 9px rgba(0,0,0,.16);
+  opacity: 1;
+}
+.profile-slideshow .slide-arrow:hover {
+  background: #fff;
+  color: #e76500;
+  border-color: #fff;
+  box-shadow: 0 3px 12px rgba(0,0,0,.2);
+}
+@media(max-width:640px) {
+  .profile-slideshow .slide-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+  }
+}

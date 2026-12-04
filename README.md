@@ -32,3 +32,22 @@ Buka `index.html` melalui browser. Pastikan folder `assets/`, `css/`, `js/`, dan
 - Status menu aktif diselaraskan berdasarkan halaman dan section yang sedang dibuka; pada beranda mengikuti posisi scroll.
 - Halaman Zikir Pagi & Petang dilengkapi tab terpisah, teks Arab, transliterasi, terjemahan, jumlah pengulangan, dalil, keutamaan, tautan sumber, dan checklist bacaan.
 - Materi zikir mengambil rujukan antara lain Al-Qur’an, Sahih al-Bukhari 6306, Sunan Abi Dawud 5082 dan 5088. Tinjauan ustaz/takmir tetap dianjurkan sebelum publikasi resmi.
+
+
+## V2.4 — Revisi tampilan publik
+- Hero beranda memakai slideshow foto sebagai latar penuh dengan overlay untuk menjaga keterbacaan.
+- Tombol donasi online di beranda disembunyikan sementara; CTA diarahkan ke Kegiatan dan Profil.
+- Navigasi dibuat lebih adaptif untuk tablet/layar kecil dan dilengkapi atribut aksesibilitas.
+- Metadata dasar halaman utama, Open Graph, canonical, sitemap.xml, dan robots.txt ditambahkan untuk membantu penemuan mesin pencari.
+
+
+## V2.4.4 — Sinkronisasi navigasi aktif
+- Penanda menu aktif mengikuti bagian halaman yang sedang berada di area pandang saat pengguna scroll.
+- Klik menu anchor langsung memperbarui penanda aktif, lalu posisi scroll mengambil alih sinkronisasi.
+- Menu aktif pada halaman terpisah tetap ditentukan berdasarkan halaman yang sedang dibuka.
+
+
+## V2.4.5 — Urutan menu dan active state
+- Menu Jadwal Salat dipindahkan tepat setelah Beranda, karena section jadwal berada tepat setelah hero beranda.
+- Urutan pelacakan scroll disamakan dengan urutan section sebenarnya di HTML: jadwal, profil, sejarah, kegiatan, dakwah, kontak.
+- Mencegah menu Jadwal Salat tetap aktif saat pengunjung sedang berada di bagian Sejarah.
